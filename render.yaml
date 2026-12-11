@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: transcripthub-v2
+    runtime: node
+    plan: free
+    buildCommand: python3 -m venv .venv && .venv/bin/pip install --no-cache-dir yt-dlp youtube-transcript-api faster-whisper "av==12.3.0"
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: TRANSCRIPT_API_KEY
+        sync: false

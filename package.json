@@ -1,0 +1,12 @@
+{
+  "description": "Advanced YouTube & Instagram Reel transcript generator \u2014 4-engine YouTube (youtube-transcript-api, yt-dlp, TranscriptAPI, watch-page) + Instagram captions/Whisper AI",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "transcripthub-v2",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "2.0.0"
+}
