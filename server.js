@@ -361,7 +361,7 @@ async function instagramTranscript(url, wantLang) {
         } catch (_) {}
       }
       const py = fs.existsSync(path.join(__dirname, '.venv', 'bin', 'python')) ? path.join(__dirname, '.venv', 'bin', 'python') : 'python3';
-      const tOut = await new Promise((resolve, reject) => execFile(py, [whisperScript, file], { timeout: 600000, maxBuffer: 32 * 1024 * 1024 }, (e, so, se) => e ? reject(new Error(se || e.message)) : resolve(so)));
+      const tOut = await new Promise((resolve, reject) => execFile(py, [whisperScript, file], { timeout: 1500000, maxBuffer: 32 * 1024 * 1024 }, (e, so, se) => e ? reject(new Error(se || e.message)) : resolve(so)));
       const parsed = JSON.parse(tOut);
       fs.unlink(file, () => {});
       if (parsed.segments?.length) return {
