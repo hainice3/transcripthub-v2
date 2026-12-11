@@ -3,7 +3,7 @@ services:
     name: transcripthub-v2
     runtime: node
     plan: free
-    buildCommand: python3 -m venv .venv && .venv/bin/pip install --no-cache-dir yt-dlp youtube-transcript-api faster-whisper "av==16.1.0"
+    buildCommand: python3 -m venv .venv && .venv/bin/pip install --no-cache-dir yt-dlp youtube-transcript-api faster-whisper "av==16.1.0" && .venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('tiny', device='cpu', compute_type='int8', download_root='models')"
     startCommand: node server.js
     envVars:
       - key: NODE_VERSION
